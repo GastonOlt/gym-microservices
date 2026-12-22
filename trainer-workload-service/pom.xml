@@ -20,6 +20,7 @@
         <argLine></argLine>
 
         <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <activemq.version>6.2.10</activemq.version>
         <springdoc.version>3.0.3</springdoc.version>
 
         <jacoco-plugin.version>0.8.16</jacoco-plugin.version>
@@ -60,6 +61,10 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-activemq</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
         </dependency>
@@ -77,6 +82,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-broker</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

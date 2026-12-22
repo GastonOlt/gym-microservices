@@ -1,0 +1,20 @@
+services:
+  activemq:
+    build: ./activemq
+    image: gym-activemq:6.2.10
+    environment:
+      ACTIVEMQ_USER: ${ACTIVEMQ_USER:-gym}
+      ACTIVEMQ_PASSWORD: ${ACTIVEMQ_PASSWORD:-local-development-password}
+    ports:
+      - "127.0.0.1:61616:61616"
+      - "127.0.0.1:8161:8161"
+    volumes:
+      - activemq-data:/opt/activemq/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs -o /dev/null -u \"$$ACTIVEMQ_USER:$$ACTIVEMQ_PASSWORD\" http://localhost:8161/admin/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  activemq-data:

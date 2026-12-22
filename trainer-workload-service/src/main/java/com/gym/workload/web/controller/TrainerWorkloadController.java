@@ -3,7 +3,6 @@ package com.gym.workload.web.controller;
 import com.gym.workload.service.TrainerWorkloadService;
 import com.gym.workload.web.config.ApiPaths;
 import com.gym.workload.web.config.OpenApiConfig;
-import com.gym.workload.web.dto.request.TrainerWorkloadRequest;
 import com.gym.workload.web.dto.response.ErrorResponse;
 import com.gym.workload.web.dto.response.MonthlyWorkloadResponse;
 import com.gym.workload.web.dto.response.TrainerWorkloadResponse;
@@ -14,16 +13,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.YearMonth;
@@ -44,18 +38,6 @@ public class TrainerWorkloadController {
     public TrainerWorkloadController(TrainerWorkloadService workloadService, TrainerWorkloadMapper workloadMapper) {
         this.workloadService = workloadService;
         this.workloadMapper = workloadMapper;
-    }
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.OK)
-    @Operation(summary = "Update the workload of a trainer",
-            description = "ADD sums the training duration to the month of the training; DELETE subtracts it. "
-                    + "Requires the scope workload:write")
-    @ApiResponse(responseCode = "200", description = "Workload updated")
-    @ApiResponse(responseCode = "400", description = "Invalid request",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public void updateWorkload(@Valid @RequestBody TrainerWorkloadRequest request) {
-        workloadService.updateWorkload(workloadMapper.toUpdate(request));
     }
 
     @GetMapping("/{username}")

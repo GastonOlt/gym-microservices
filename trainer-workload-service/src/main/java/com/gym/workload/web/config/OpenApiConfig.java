@@ -8,10 +8,9 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @OpenAPIDefinition(info = @Info(title = "Trainer Workload API", version = "v1",
-        description = "Monthly summary of the training hours of each trainer, fed by the Gym CRM"))
+        description = "Monthly summary of the training hours of each trainer, fed by the messages of the Gym CRM"))
 @SecurityScheme(name = OpenApiConfig.BEARER_AUTH, type = SecuritySchemeType.HTTP, scheme = "bearer",
-        bearerFormat = "JWT", description = "Service JWT issued by gym-crm with the scope workload:write or "
-        + "workload:read")
+        bearerFormat = "JWT", description = "Service JWT issued by gym-crm with the scope workload:read")
 public class OpenApiConfig {
 
     public static final String BEARER_AUTH = "bearerAuth";

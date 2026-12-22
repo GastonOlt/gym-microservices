@@ -1,5 +1,6 @@
 package com.gym.workload.web.logging;
 
+import com.gym.workload.logging.TransactionContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,32 +12,19 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.UUID;
-import java.util.regex.Pattern;
 
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class TransactionIdFilter extends OncePerRequestFilter {
 
     public static final String HEADER = "X-Transaction-Id";
-    public static final String MDC_KEY = "transactionId";
-
-    private static final Pattern VALID_ID = Pattern.compile("[A-Za-z0-9-]{1,64}");
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        String transactionId = resolveTransactionId(request.getHeader(HEADER));
-        MDC.put(MDC_KEY, transactionId);
-        response.setHeader(HEADER, transactionId);
-        try {
+        try (MDC.MDCCloseable context = TransactionContext.open(request.getHeader(HEADER))) {
+            response.setHeader(HEADER, TransactionContext.currentId());
             chain.doFilter(request, response);
-        } finally {
-            MDC.remove(MDC_KEY);
         }
-    }
-
-    private static String resolveTransactionId(String received) {
-        return received != null && VALID_ID.matcher(received).matches() ? received : UUID.randomUUID().toString();
     }
 }

@@ -1,5 +1,6 @@
 package com.gym.workload.web.logging;
 
+import com.gym.workload.logging.TransactionContext;
 import org.junit.jupiter.api.Test;
 import org.slf4j.MDC;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -23,11 +24,11 @@ class TransactionIdFilterTest {
         MockHttpServletResponse response = new MockHttpServletResponse();
         AtomicReference<String> idDuringRequest = new AtomicReference<>();
 
-        filter.doFilter(request, response, (req, res) -> idDuringRequest.set(MDC.get(TransactionIdFilter.MDC_KEY)));
+        filter.doFilter(request, response, (req, res) -> idDuringRequest.set(MDC.get(TransactionContext.MDC_KEY)));
 
         assertEquals("upstream-tx-1", idDuringRequest.get());
         assertEquals("upstream-tx-1", response.getHeader(TransactionIdFilter.HEADER));
-        assertNull(MDC.get(TransactionIdFilter.MDC_KEY));
+        assertNull(MDC.get(TransactionContext.MDC_KEY));
     }
 
     @Test

@@ -1,7 +1,7 @@
 package com.gym.workload.web.exception;
 
+import com.gym.workload.logging.TransactionContext;
 import com.gym.workload.web.dto.response.ErrorResponse;
-import com.gym.workload.web.logging.TransactionIdFilter;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.MDC;
@@ -41,7 +41,7 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void errorBodyShouldCarryTheTransactionId() {
-        MDC.put(TransactionIdFilter.MDC_KEY, "tx-123");
+        MDC.put(TransactionContext.MDC_KEY, "tx-123");
 
         ResponseEntity<ErrorResponse> response = handler.handleUnexpected(new IllegalStateException("boom"), request);
 

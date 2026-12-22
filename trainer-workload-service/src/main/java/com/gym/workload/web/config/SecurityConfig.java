@@ -30,7 +30,6 @@ import java.util.List;
 @EnableConfigurationProperties(SecurityProperties.class)
 public class SecurityConfig {
 
-    public static final String WRITE_SCOPE = "workload:write";
     public static final String READ_SCOPE = "workload:read";
 
     private static final String SCOPE_AUTHORITY_PREFIX = "SCOPE_";
@@ -48,8 +47,6 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(INFRASTRUCTURE_ENDPOINTS).permitAll()
-                        .requestMatchers(HttpMethod.POST, ApiPaths.TRAINER_WORKLOADS)
-                        .hasAuthority(SCOPE_AUTHORITY_PREFIX + WRITE_SCOPE)
                         .requestMatchers(HttpMethod.GET, ApiPaths.TRAINER_WORKLOADS + "/**")
                         .hasAuthority(SCOPE_AUTHORITY_PREFIX + READ_SCOPE)
                         .anyRequest().authenticated())
